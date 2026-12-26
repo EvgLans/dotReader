@@ -1,0 +1,5 @@
+/*
+ * Локальные оффлайн RSVP-шрифты (Literata, IBM Plex Sans, Andika, JetBrains Mono).
+ * Чтобы вшить .woff2 прямо в сборку, выполните: npm.cmd run download:fonts && npm.cmd run build
+ * Пока файлы не загружены, используются системные фоллбэки из tokens.css.
+ */

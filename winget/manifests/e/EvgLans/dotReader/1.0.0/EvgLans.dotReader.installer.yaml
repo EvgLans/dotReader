@@ -1,0 +1,17 @@
+PackageIdentifier: EvgLans.dotReader
+PackageVersion: 1.0.0
+InstallerType: nullsoft
+Scope: user
+UpgradeBehavior: install
+InstallModes:
+  - interactive
+  - silent
+InstallerSwitches:
+  Silent: /S
+  SilentWithProgress: /S
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/EvgLans/dotReader/releases/download/v1.0.0/dotReader-Setup-1.0.0.exe
+    InstallerSha256: REPLACE_AFTER_BUILD_WITH_PREPARE_WINGET_SCRIPT
+ManifestType: installer
+ManifestVersion: 1.6.0

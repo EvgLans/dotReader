@@ -1,0 +1,94 @@
+{
+  "name": "dotreader",
+  "productName": "dotReader",
+  "version": "1.0.0",
+  "description": "Minimalist RSVP speed reader with a red focal dot, smart term scanning, and personal dictionary",
+  "author": "EvgLans",
+  "license": "MIT",
+  "homepage": "https://github.com/EvgLans/dotReader",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EvgLans/dotReader.git"
+  },
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "build:electron": "node scripts/build-electron.mjs",
+    "dev": "node scripts/dev.mjs",
+    "download:fonts": "node scripts/download-fonts.mjs",
+    "build": "vite build && node scripts/build-electron.mjs",
+    "build:win": "npm run build && electron-builder --win --publish never",
+    "release:win": "npm run build && electron-builder --win --publish always",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "electron-updater": "^6.6.2",
+    "fast-xml-parser": "^5.2.3",
+    "iconv-lite": "^0.6.3",
+    "jszip": "^3.10.1",
+    "linkedom": "^0.18.12",
+    "lucide-react": "^0.511.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^35.4.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.2"
+  },
+  "build": {
+    "appId": "com.dotreader.app",
+    "productName": "dotReader",
+    "copyright": "Copyright © 2026 dotReader",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "dotReader-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "dotReader",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "EvgLans",
+        "repo": "dotReader",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
